@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "example_project",
+    "title": "The Simplicity Advantage",
+    "language": {
+      "narration": "en-US"
+    },
+    "voice": {
+      "tts": {
+        "provider": "edge-tts",
+        "voice": "en-US-AriaNeural"
+      },
+      "applio": {
+        "enabled": false
+      },
+      "alignment": {
+        "word_provider": "mock",
+        "viseme_provider": "mock"
+      }
+    },
+    "output": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "character_fps": 24
+    }
+  },
+  "assets": {
+    "aiko_model": {
+      "kind": "model",
+      "path": "assets/character/triangle.gltf"
+    },
+    "aiko_wave": {
+      "kind": "animation",
+      "path": "assets/animations/triangle.gltf"
+    },
+    "room": {
+      "kind": "image",
+      "path": "assets/backgrounds/room.png"
+    },
+    "speech_001_audio": {
+      "kind": "audio",
+      "path": "audio/speech_001/03_processed.wav"
+    },
+    "speech_002_audio": {
+      "kind": "audio",
+      "path": "audio/speech_002/03_processed.wav"
+    },
+    "music_theme": {
+      "kind": "music",
+      "path": "assets/music/theme.wav"
+    },
+    "font_main": {
+      "kind": "font",
+      "path": "assets/fonts/DejaVuSans.ttf",
+      "source": {
+        "url": "https://dejavu-fonts.github.io/",
+        "author": "DejaVu Fonts",
+        "license": "Bitstream Vera / DejaVu Fonts license",
+        "attribution": "DejaVu Sans"
+      }
+    },
+    "sfx_whoosh": {
+      "kind": "sfx",
+      "path": "assets/sfx/whoosh.wav"
+    },
+    "broll_clip": {
+      "kind": "video",
+      "path": "assets/video/broll.mp4"
+    }
+  },
+  "entities": {
+    "aiko": {
+      "kind": "character",
+      "name": "Aiko",
+      "model": "aiko_model",
+      "expressions": [
+        "neutral",
+        "curious",
+        "happy"
+      ],
+      "visemes": {
+        "A": "mouth_A",
+        "B": "mouth_B",
+        "C": "mouth_C",
+        "D": "mouth_D",
+        "E": "mouth_E",
+        "F": "mouth_F",
+        "G": "mouth_G",
+        "H": "mouth_H",
+        "X": "mouth_X"
+      },
+      "actions": [
+        {
+          "id": "speech_001",
+          "type": "speech",
+          "start": "start",
+          "end": "speech_002.start",
+          "data": {
+            "text": "This technology has an important advantage.",
+            "audio": "speech_001_audio"
+          }
+        },
+        {
+          "id": "speech_002",
+          "type": "speech",
+          "start": "speech_001.end",
+          "end": "end",
+          "data": {
+            "text": "And that is its simplicity.",
+            "audio": "speech_002_audio"
+          }
+        },
+        {
+          "id": "gesture_001",
+          "type": "gesture",
+          "start": "speech_002.start",
+          "end": "speech_002.end",
+          "data": {
+            "animation": "aiko_wave",
+            "intensity": 0.7
+          }
+        },
+        {
+          "id": "expression_001",
+          "type": "expression",
+          "start": "speech_001.start",
+          "end": "speech_002.end",
+          "data": {
+            "expression": "curious"
+          }
+        }
+      ]
+    },
+    "camera_main": {
+      "kind": "camera",
+      "actions": [
+        {
+          "id": "camera_001",
+          "type": "camera",
+          "start": "start",
+          "end": "end",
+          "data": {
+            "framing": "medium",
+            "target": "aiko",
+            "fov": 50
+          }
+        }
+      ]
+    },
+    "studio": {
+      "kind": "environment",
+      "background": "room",
+      "actions": [
+        {
+          "id": "background_001",
+          "type": "background",
+          "start": "start",
+          "end": "end",
+          "data": {
+            "asset": "room"
+          }
+        }
+      ]
+    },
+    "audio_bed": {
+      "kind": "audio",
+      "role": "music",
+      "actions": [
+        {
+          "id": "music_001",
+          "type": "music",
+          "start": "start",
+          "end": "end",
+          "data": {
+            "asset": "music_theme",
+            "volume": 0.35,
+            "fade_in": 0.8,
+            "fade_out": 1.2,
+            "loop": true
+          }
+        }
+      ]
+    },
+    "title_card": {
+      "kind": "overlay",
+      "actions": [
+        {
+          "id": "overlay_title",
+          "type": "overlay",
+          "start": "start",
+          "end": "speech_001.end",
+          "data": {
+            "text": "The Simplicity\nAdvantage",
+            "font": "font_main",
+            "x": 0.5,
+            "y": 0.2,
+            "font_size": 88,
+            "animation": "pop"
+          }
+        },
+        {
+          "id": "effect_001",
+          "type": "effect",
+          "start": "speech_002.start",
+          "end": "speech_002.end",
+          "data": {
+            "effect": "vignette",
+            "intensity": 0.45
+          }
+        }
+      ]
+    },
+    "sfx_bus": {
+      "kind": "audio",
+      "role": "sfx",
+      "actions": [
+        {
+          "id": "sfx_001",
+          "type": "sound_effect",
+          "start": "speech_002.start",
+          "end": "speech_002.end",
+          "data": {
+            "asset": "sfx_whoosh",
+            "volume": 0.35
+          }
+        }
+      ]
+    },
+    "broll": {
+      "kind": "overlay",
+      "actions": [
+        {
+          "id": "broll_001",
+          "type": "video_insert",
+          "start": "speech_001.end",
+          "end": "speech_002.end",
+          "data": {
+            "asset": "broll_clip",
+            "fit": "cover",
+            "volume": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "scenes": {
+    "scene_01": {
+      "name": "Aiko explains simplicity",
+      "characters": [
+        "aiko"
+      ],
+      "environment": "studio",
+      "camera": "camera_main",
+      "start": "start",
+      "end": "end"
+    }
+  }
+}

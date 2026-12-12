@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "language": "en-US",
+  "audio": "/home/tema/projects/create/experiments/fast-video-creating/projects/example_project/audio/speech_002/03_processed.wav",
+  "duration": 2.448,
+  "words": [
+    {
+      "word": "And",
+      "start": 0.0,
+      "end": 0.4896,
+      "score": 1.0
+    },
+    {
+      "word": "that",
+      "start": 0.4896,
+      "end": 0.9792,
+      "score": 1.0
+    },
+    {
+      "word": "is",
+      "start": 0.9792,
+      "end": 1.4687999999999999,
+      "score": 1.0
+    },
+    {
+      "word": "its",
+      "start": 1.4687999999999999,
+      "end": 1.9584,
+      "score": 1.0
+    },
+    {
+      "word": "simplicity.",
+      "start": 1.9584,
+      "end": 2.448,
+      "score": 1.0
+    }
+  ],
+  "phonemes": [],
+  "visemes": [
+    {
+      "viseme": "D",
+      "start": 0.0,
+      "end": 0.4896
+    },
+    {
+      "viseme": "B",
+      "start": 0.4896,
+      "end": 0.9792
+    },
+    {
+      "viseme": "C",
+      "start": 0.9792,
+      "end": 1.4687999999999999
+    },
+    {
+      "viseme": "C",
+      "start": 1.4687999999999999,
+      "end": 1.9584
+    },
+    {
+      "viseme": "B",
+      "start": 1.9584,
+      "end": 2.448
+    }
+  ],
+  "providers": [
+    "mock-words",
+    "mock-visemes"
+  ]
+}

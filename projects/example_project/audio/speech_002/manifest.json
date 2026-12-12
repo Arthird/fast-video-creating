@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "action_id": "speech_002",
+  "text": "And that is its simplicity.",
+  "language": "en-US",
+  "tts_provider": "edge-tts",
+  "tts_voice": "en-US-AriaNeural",
+  "applio_enabled": false,
+  "applio_model": null,
+  "alignment_word_provider": "mock",
+  "alignment_viseme_provider": "mock",
+  "raw_tts": "audio/speech_002/01_tts_raw.mp3",
+  "tts_wav": "audio/speech_002/01_tts.wav",
+  "converted_wav": "audio/speech_002/02_converted.wav",
+  "processed_wav": "audio/speech_002/03_processed.wav",
+  "alignment": "animation/alignment/speech_002.json",
+  "duration": 2.448,
+  "warnings": []
+}

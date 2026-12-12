@@ -1,0 +1,72 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Node / Remotion
+remotion/node_modules/
+remotion/out/
+remotion/.remotion/
+
+# Production projects: ignore everything except the reference project
+projects/*
+!projects/example_project/
+!projects/example_project/**
+
+# Generated artifacts inside the reference project
+projects/example_project/renders/remotion/
+projects/example_project/renders/montage.mp4
+projects/example_project/logs/
+
+# OS/editor
+.DS_Store
+*.swp
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+.direnv/
+.envrc
+
+# Editors / IDEs
+.idea/
+.vscode/
+.history/
+
+# OS extras
+Thumbs.db
+desktop.ini
+
+# Blender backups / crash dumps
+*.blend1
+*.blend2
+blender.crash.txt
+
+# FFmpeg two-pass artifacts
+ffmpeg2pass-*.log*
+*.mbtree
+
+# Node / Remotion misc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+.eslintcache
+remotion/dist/
+remotion/.cache/
+
+# Patch/merge leftovers and temp files
+*.orig
+*.rej
+*.swo
+*~

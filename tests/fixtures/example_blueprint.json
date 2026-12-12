@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "fixture",
+    "title": "Test Fixture",
+    "language": {
+      "narration": "en-US"
+    },
+    "voice": {
+      "tts": {
+        "provider": "mock",
+        "voice": "mock"
+      },
+      "alignment": {
+        "word_provider": "mock",
+        "viseme_provider": "mock"
+      }
+    }
+  },
+  "assets": {},
+  "entities": {},
+  "scenes": {}
+}

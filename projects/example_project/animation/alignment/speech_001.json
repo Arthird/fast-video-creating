@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "language": "en-US",
+  "audio": "/home/tema/projects/create/experiments/fast-video-creating/projects/example_project/audio/speech_001/03_processed.wav",
+  "duration": 3.528,
+  "words": [
+    {
+      "word": "This",
+      "start": 0.0,
+      "end": 0.588,
+      "score": 1.0
+    },
+    {
+      "word": "technology",
+      "start": 0.588,
+      "end": 1.176,
+      "score": 1.0
+    },
+    {
+      "word": "has",
+      "start": 1.176,
+      "end": 1.7639999999999998,
+      "score": 1.0
+    },
+    {
+      "word": "an",
+      "start": 1.7639999999999998,
+      "end": 2.352,
+      "score": 1.0
+    },
+    {
+      "word": "important",
+      "start": 2.352,
+      "end": 2.94,
+      "score": 1.0
+    },
+    {
+      "word": "advantage.",
+      "start": 2.94,
+      "end": 3.5279999999999996,
+      "score": 1.0
+    }
+  ],
+  "phonemes": [],
+  "visemes": [
+    {
+      "viseme": "B",
+      "start": 0.0,
+      "end": 0.588
+    },
+    {
+      "viseme": "B",
+      "start": 0.588,
+      "end": 1.176
+    },
+    {
+      "viseme": "C",
+      "start": 1.176,
+      "end": 1.7639999999999998
+    },
+    {
+      "viseme": "D",
+      "start": 1.7639999999999998,
+      "end": 2.352
+    },
+    {
+      "viseme": "C",
+      "start": 2.352,
+      "end": 2.94
+    },
+    {
+      "viseme": "D",
+      "start": 2.94,
+      "end": 3.5279999999999996
+    }
+  ],
+  "providers": [
+    "mock-words",
+    "mock-visemes"
+  ]
+}

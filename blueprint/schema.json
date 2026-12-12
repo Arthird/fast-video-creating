@@ -1,0 +1,2017 @@
+{
+  "$defs": {
+    "AlignmentConfig": {
+      "additionalProperties": false,
+      "description": "Word alignment and viseme extraction providers.\n\n``word_provider`` supplies word timestamps.  ``viseme_provider`` supplies\nmouth shapes for lip sync.  They are separate because WhisperX is\nmultilingual but does not export phones in its JSON, while Rhubarb exports\nmouth shapes and has a language-independent phonetic recognizer.",
+      "properties": {
+        "align_model": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Align Model"
+        },
+        "compute_type": {
+          "default": "int8",
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Compute Type",
+          "type": "string"
+        },
+        "device": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "cpu",
+            "cuda"
+          ],
+          "title": "Device",
+          "type": "string"
+        },
+        "model": {
+          "default": "small",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "viseme_provider": {
+          "default": "rhubarb",
+          "enum": [
+            "rhubarb",
+            "mock",
+            "none"
+          ],
+          "title": "Viseme Provider",
+          "type": "string"
+        },
+        "word_provider": {
+          "default": "whisperx",
+          "enum": [
+            "whisperx",
+            "mock",
+            "none"
+          ],
+          "title": "Word Provider",
+          "type": "string"
+        }
+      },
+      "title": "AlignmentConfig",
+      "type": "object"
+    },
+    "ApplioConfig": {
+      "additionalProperties": false,
+      "description": "Voice conversion settings.\n\n``verified_languages`` is an explicit, human-verified statement that the\nchosen RVC model is suitable for those languages.  Applio itself cannot\nprove language compatibility.",
+      "properties": {
+        "embedder_model": {
+          "default": "contentvec",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Embedder Model",
+          "type": "string"
+        },
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "f0_method": {
+          "default": "rmvpe",
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "F0 Method",
+          "type": "string"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index"
+        },
+        "index_rate": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Index Rate",
+          "type": "number"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "pitch": {
+          "default": 0,
+          "maximum": 24,
+          "minimum": -24,
+          "title": "Pitch",
+          "type": "integer"
+        },
+        "verified_languages": {
+          "items": {
+            "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+            "type": "string"
+          },
+          "title": "Verified Languages",
+          "type": "array"
+        }
+      },
+      "title": "ApplioConfig",
+      "type": "object"
+    },
+    "Asset": {
+      "additionalProperties": false,
+      "description": "A local file plus the information needed to credit it.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "model",
+            "image",
+            "video",
+            "audio",
+            "music",
+            "sfx",
+            "animation",
+            "font",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/AssetSource"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "AssetSource": {
+      "additionalProperties": false,
+      "description": "Provenance for an asset.  Required for externally sourced material.",
+      "properties": {
+        "attribution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribution"
+        },
+        "author": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "title": "AssetSource",
+      "type": "object"
+    },
+    "AudioEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "background": "#/$defs/BackgroundAction",
+                "body_animation": "#/$defs/BodyAnimationAction",
+                "camera": "#/$defs/CameraAction",
+                "effect": "#/$defs/EffectAction",
+                "expression": "#/$defs/ExpressionAction",
+                "gesture": "#/$defs/GestureAction",
+                "music": "#/$defs/MusicAction",
+                "overlay": "#/$defs/OverlayAction",
+                "sound_effect": "#/$defs/SoundEffectAction",
+                "speech": "#/$defs/SpeechAction",
+                "video_insert": "#/$defs/VideoInsertAction"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/SpeechAction"
+              },
+              {
+                "$ref": "#/$defs/GestureAction"
+              },
+              {
+                "$ref": "#/$defs/ExpressionAction"
+              },
+              {
+                "$ref": "#/$defs/BodyAnimationAction"
+              },
+              {
+                "$ref": "#/$defs/CameraAction"
+              },
+              {
+                "$ref": "#/$defs/OverlayAction"
+              },
+              {
+                "$ref": "#/$defs/VideoInsertAction"
+              },
+              {
+                "$ref": "#/$defs/SoundEffectAction"
+              },
+              {
+                "$ref": "#/$defs/MusicAction"
+              },
+              {
+                "$ref": "#/$defs/BackgroundAction"
+              },
+              {
+                "$ref": "#/$defs/EffectAction"
+              }
+            ]
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "kind": {
+          "const": "audio",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "role": {
+          "default": "voice",
+          "enum": [
+            "voice",
+            "music",
+            "sfx"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "AudioEntity",
+      "type": "object"
+    },
+    "BackgroundAction": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/BackgroundData"
+        },
+        "end": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        },
+        "type": {
+          "const": "background",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "type",
+        "data"
+      ],
+      "title": "BackgroundAction",
+      "type": "object"
+    },
+    "BackgroundData": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Asset",
+          "type": "string"
+        },
+        "blur": {
+          "default": 0.0,
+          "maximum": 50.0,
+          "minimum": 0.0,
+          "title": "Blur",
+          "type": "number"
+        },
+        "fit": {
+          "default": "cover",
+          "enum": [
+            "cover",
+            "contain"
+          ],
+          "title": "Fit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset"
+      ],
+      "title": "BackgroundData",
+      "type": "object"
+    },
+    "BodyAnimationAction": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/BodyAnimationData"
+        },
+        "end": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        },
+        "type": {
+          "const": "body_animation",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "type",
+        "data"
+      ],
+      "title": "BodyAnimationAction",
+      "type": "object"
+    },
+    "BodyAnimationData": {
+      "additionalProperties": false,
+      "properties": {
+        "animation": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Animation",
+          "type": "string"
+        },
+        "intensity": {
+          "default": 0.7,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Intensity",
+          "type": "number"
+        },
+        "loop": {
+          "default": false,
+          "title": "Loop",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "animation"
+      ],
+      "title": "BodyAnimationData",
+      "type": "object"
+    },
+    "CameraAction": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/CameraData"
+        },
+        "end": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        },
+        "type": {
+          "const": "camera",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "type",
+        "data"
+      ],
+      "title": "CameraAction",
+      "type": "object"
+    },
+    "CameraData": {
+      "additionalProperties": false,
+      "properties": {
+        "fov": {
+          "default": 50.0,
+          "maximum": 120.0,
+          "minimum": 10.0,
+          "title": "Fov",
+          "type": "number"
+        },
+        "framing": {
+          "default": "medium",
+          "enum": [
+            "wide",
+            "medium",
+            "close_up"
+          ],
+          "title": "Framing",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        }
+      },
+      "title": "CameraData",
+      "type": "object"
+    },
+    "CameraEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "background": "#/$defs/BackgroundAction",
+                "body_animation": "#/$defs/BodyAnimationAction",
+                "camera": "#/$defs/CameraAction",
+                "effect": "#/$defs/EffectAction",
+                "expression": "#/$defs/ExpressionAction",
+                "gesture": "#/$defs/GestureAction",
+                "music": "#/$defs/MusicAction",
+                "overlay": "#/$defs/OverlayAction",
+                "sound_effect": "#/$defs/SoundEffectAction",
+                "speech": "#/$defs/SpeechAction",
+                "video_insert": "#/$defs/VideoInsertAction"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/SpeechAction"
+              },
+              {
+                "$ref": "#/$defs/GestureAction"
+              },
+              {
+                "$ref": "#/$defs/ExpressionAction"
+              },
+              {
+                "$ref": "#/$defs/BodyAnimationAction"
+              },
+              {
+                "$ref": "#/$defs/CameraAction"
+              },
+              {
+                "$ref": "#/$defs/OverlayAction"
+              },
+              {
+                "$ref": "#/$defs/VideoInsertAction"
+              },
+              {
+                "$ref": "#/$defs/SoundEffectAction"
+              },
+              {
+                "$ref": "#/$defs/MusicAction"
+              },
+              {
+                "$ref": "#/$defs/BackgroundAction"
+              },
+              {
+                "$ref": "#/$defs/EffectAction"
+              }
+            ]
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "default_framing": {
+          "default": "medium",
+          "enum": [
+            "wide",
+            "medium",
+            "close_up"
+          ],
+          "title": "Default Framing",
+          "type": "string"
+        },
+        "kind": {
+          "const": "camera",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "CameraEntity",
+      "type": "object"
+    },
+    "CharacterEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "background": "#/$defs/BackgroundAction",
+                "body_animation": "#/$defs/BodyAnimationAction",
+                "camera": "#/$defs/CameraAction",
+                "effect": "#/$defs/EffectAction",
+                "expression": "#/$defs/ExpressionAction",
+                "gesture": "#/$defs/GestureAction",
+                "music": "#/$defs/MusicAction",
+                "overlay": "#/$defs/OverlayAction",
+                "sound_effect": "#/$defs/SoundEffectAction",
+                "speech": "#/$defs/SpeechAction",
+                "video_insert": "#/$defs/VideoInsertAction"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/SpeechAction"
+              },
+              {
+                "$ref": "#/$defs/GestureAction"
+              },
+              {
+                "$ref": "#/$defs/ExpressionAction"
+              },
+              {
+                "$ref": "#/$defs/BodyAnimationAction"
+              },
+              {
+                "$ref": "#/$defs/CameraAction"
+              },
+              {
+                "$ref": "#/$defs/OverlayAction"
+              },
+              {
+                "$ref": "#/$defs/VideoInsertAction"
+              },
+              {
+                "$ref": "#/$defs/SoundEffectAction"
+              },
+              {
+                "$ref": "#/$defs/MusicAction"
+              },
+              {
+                "$ref": "#/$defs/BackgroundAction"
+              },
+              {
+                "$ref": "#/$defs/EffectAction"
+              }
+            ]
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "cel_shading": {
+          "default": true,
+          "title": "Cel Shading",
+          "type": "boolean"
+        },
+        "expressions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Expressions",
+          "type": "array"
+        },
+        "kind": {
+          "const": "character",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Model",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "outline": {
+          "default": true,
+          "title": "Outline",
+          "type": "boolean"
+        },
+        "rig": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rig"
+        },
+        "visemes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Visemes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "model"
+      ],
+      "title": "CharacterEntity",
+      "type": "object"
+    },
+    "EffectAction": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/EffectData"
+        },
+        "end": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        },
+        "type": {
+          "const": "effect",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "type",
+        "data"
+      ],
+      "title": "EffectAction",
+      "type": "object"
+    },
+    "EffectData": {
+      "additionalProperties": false,
+      "properties": {
+        "effect": {
+          "default": "vignette",
+          "enum": [
+            "vignette",
+            "flash",
+            "blur"
+          ],
+          "title": "Effect",
+          "type": "string"
+        },
+        "intensity": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Intensity",
+          "type": "number"
+        }
+      },
+      "title": "EffectData",
+      "type": "object"
+    },
+    "EnvironmentEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "background": "#/$defs/BackgroundAction",
+                "body_animation": "#/$defs/BodyAnimationAction",
+                "camera": "#/$defs/CameraAction",
+                "effect": "#/$defs/EffectAction",
+                "expression": "#/$defs/ExpressionAction",
+                "gesture": "#/$defs/GestureAction",
+                "music": "#/$defs/MusicAction",
+                "overlay": "#/$defs/OverlayAction",
+                "sound_effect": "#/$defs/SoundEffectAction",
+                "speech": "#/$defs/SpeechAction",
+                "video_insert": "#/$defs/VideoInsertAction"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/SpeechAction"
+              },
+              {
+                "$ref": "#/$defs/GestureAction"
+              },
+              {
+                "$ref": "#/$defs/ExpressionAction"
+              },
+              {
+                "$ref": "#/$defs/BodyAnimationAction"
+              },
+              {
+                "$ref": "#/$defs/CameraAction"
+              },
+              {
+                "$ref": "#/$defs/OverlayAction"
+              },
+              {
+                "$ref": "#/$defs/VideoInsertAction"
+              },
+              {
+                "$ref": "#/$defs/SoundEffectAction"
+              },
+              {
+                "$ref": "#/$defs/MusicAction"
+              },
+              {
+                "$ref": "#/$defs/BackgroundAction"
+              },
+              {
+                "$ref": "#/$defs/EffectAction"
+              }
+            ]
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Background"
+        },
+        "kind": {
+          "const": "environment",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "EnvironmentEntity",
+      "type": "object"
+    },
+    "ExpressionAction": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ExpressionData"
+        },
+        "end": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        },
+        "type": {
+          "const": "expression",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "type",
+        "data"
+      ],
+      "title": "ExpressionAction",
+      "type": "object"
+    },
+    "ExpressionData": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Expression",
+          "type": "string"
+        },
+        "intensity": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Intensity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "title": "ExpressionData",
+      "type": "object"
+    },
+    "GestureAction": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/GestureData"
+        },
+        "end": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        },
+        "type": {
+          "const": "gesture",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "type",
+        "data"
+      ],
+      "title": "GestureAction",
+      "type": "object"
+    },
+    "GestureData": {
+      "additionalProperties": false,
+      "properties": {
+        "animation": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Animation",
+          "type": "string"
+        },
+        "intensity": {
+          "default": 0.7,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Intensity",
+          "type": "number"
+        },
+        "loop": {
+          "default": false,
+          "title": "Loop",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "animation"
+      ],
+      "title": "GestureData",
+      "type": "object"
+    },
+    "LanguageConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "narration": {
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+          "title": "Narration",
+          "type": "string"
+        },
+        "on_screen_text": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On Screen Text"
+        },
+        "subtitles": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitles"
+        }
+      },
+      "required": [
+        "narration"
+      ],
+      "title": "LanguageConfig",
+      "type": "object"
+    },
+    "MusicAction": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/MusicData"
+        },
+        "end": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        },
+        "type": {
+          "const": "music",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "type",
+        "data"
+      ],
+      "title": "MusicAction",
+      "type": "object"
+    },
+    "MusicData": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Asset",
+          "type": "string"
+        },
+        "fade_in": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Fade In",
+          "type": "number"
+        },
+        "fade_out": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Fade Out",
+          "type": "number"
+        },
+        "loop": {
+          "default": false,
+          "title": "Loop",
+          "type": "boolean"
+        },
+        "volume": {
+          "default": 0.7,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Volume",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset"
+      ],
+      "title": "MusicData",
+      "type": "object"
+    },
+    "OutputSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "audio_bitrate": {
+          "default": "192k",
+          "maxLength": 16,
+          "minLength": 2,
+          "title": "Audio Bitrate",
+          "type": "string"
+        },
+        "audio_codec": {
+          "default": "aac",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Audio Codec",
+          "type": "string"
+        },
+        "audio_sample_rate": {
+          "default": 48000,
+          "maximum": 192000,
+          "minimum": 8000,
+          "title": "Audio Sample Rate",
+          "type": "integer"
+        },
+        "character_fps": {
+          "default": 24,
+          "maximum": 120,
+          "minimum": 1,
+          "title": "Character Fps",
+          "type": "integer"
+        },
+        "container": {
+          "default": "mp4",
+          "enum": [
+            "mp4",
+            "mov",
+            "mkv"
+          ],
+          "title": "Container",
+          "type": "string"
+        },
+        "crf": {
+          "default": 18,
+          "maximum": 51,
+          "minimum": 0,
+          "title": "Crf",
+          "type": "integer"
+        },
+        "fps": {
+          "default": 30,
+          "maximum": 120,
+          "minimum": 1,
+          "title": "Fps",
+          "type": "integer"
+        },
+        "height": {
+          "default": 1080,
+          "maximum": 4320,
+          "minimum": 64,
+          "title": "Height",
+          "type": "integer"
+        },
+        "pixel_format": {
+          "default": "yuv420p",
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Pixel Format",
+          "type": "string"
+        },
+        "video_codec": {
+          "default": "libx264",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Video Codec",
+          "type": "string"
+        },
+        "width": {
+          "default": 1920,
+          "maximum": 7680,
+          "minimum": 64,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "title": "OutputSettings",
+      "type": "object"
+    },
+    "OverlayAction": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/OverlayData"
+        },
+        "end": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        },
+        "type": {
+          "const": "overlay",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "type",
+        "data"
+      ],
+      "title": "OverlayAction",
+      "type": "object"
+    },
+    "OverlayData": {
+      "additionalProperties": false,
+      "properties": {
+        "animation": {
+          "default": "fade",
+          "enum": [
+            "none",
+            "fade",
+            "pop"
+          ],
+          "title": "Animation",
+          "type": "string"
+        },
+        "asset": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset"
+        },
+        "color": {
+          "default": "#FFFFFF",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "font": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font"
+        },
+        "font_size": {
+          "default": 64,
+          "maximum": 300,
+          "minimum": 8,
+          "title": "Font Size",
+          "type": "integer"
+        },
+        "max_width": {
+          "default": 0.6,
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Max Width",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "scale": {
+          "default": 1.0,
+          "exclusiveMinimum": 0.0,
+          "maximum": 4.0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "x": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "title": "OverlayData",
+      "type": "object"
+    },
+    "OverlayEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "background": "#/$defs/BackgroundAction",
+                "body_animation": "#/$defs/BodyAnimationAction",
+                "camera": "#/$defs/CameraAction",
+                "effect": "#/$defs/EffectAction",
+                "expression": "#/$defs/ExpressionAction",
+                "gesture": "#/$defs/GestureAction",
+                "music": "#/$defs/MusicAction",
+                "overlay": "#/$defs/OverlayAction",
+                "sound_effect": "#/$defs/SoundEffectAction",
+                "speech": "#/$defs/SpeechAction",
+                "video_insert": "#/$defs/VideoInsertAction"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/SpeechAction"
+              },
+              {
+                "$ref": "#/$defs/GestureAction"
+              },
+              {
+                "$ref": "#/$defs/ExpressionAction"
+              },
+              {
+                "$ref": "#/$defs/BodyAnimationAction"
+              },
+              {
+                "$ref": "#/$defs/CameraAction"
+              },
+              {
+                "$ref": "#/$defs/OverlayAction"
+              },
+              {
+                "$ref": "#/$defs/VideoInsertAction"
+              },
+              {
+                "$ref": "#/$defs/SoundEffectAction"
+              },
+              {
+                "$ref": "#/$defs/MusicAction"
+              },
+              {
+                "$ref": "#/$defs/BackgroundAction"
+              },
+              {
+                "$ref": "#/$defs/EffectAction"
+              }
+            ]
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "kind": {
+          "const": "overlay",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "OverlayEntity",
+      "type": "object"
+    },
+    "Project": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "language": {
+          "$ref": "#/$defs/LanguageConfig"
+        },
+        "output": {
+          "$ref": "#/$defs/OutputSettings"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "voice": {
+          "$ref": "#/$defs/VoiceConfig"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "language",
+        "voice"
+      ],
+      "title": "Project",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "camera": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Camera"
+        },
+        "characters": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "type": "string"
+          },
+          "title": "Characters",
+          "type": "array"
+        },
+        "end": {
+          "default": "end",
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "environment": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Environment"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "start": {
+          "default": "start",
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "SoundEffectAction": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/SoundEffectData"
+        },
+        "end": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        },
+        "type": {
+          "const": "sound_effect",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "type",
+        "data"
+      ],
+      "title": "SoundEffectAction",
+      "type": "object"
+    },
+    "SoundEffectData": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Asset",
+          "type": "string"
+        },
+        "volume": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Volume",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset"
+      ],
+      "title": "SoundEffectData",
+      "type": "object"
+    },
+    "SpeechAction": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/SpeechData"
+        },
+        "end": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        },
+        "type": {
+          "const": "speech",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "type",
+        "data"
+      ],
+      "title": "SpeechAction",
+      "type": "object"
+    },
+    "SpeechData": {
+      "additionalProperties": false,
+      "properties": {
+        "audio": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Audio"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "voice": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voice"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "SpeechData",
+      "type": "object"
+    },
+    "TTSConfig": {
+      "additionalProperties": false,
+      "description": "Language-aware TTS selection.  The provider is an external executable.",
+      "properties": {
+        "model": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "pitch": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pitch"
+        },
+        "provider": {
+          "default": "edge-tts",
+          "enum": [
+            "edge-tts",
+            "piper",
+            "espeak-ng",
+            "mock"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rate"
+        },
+        "voice": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Voice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "voice"
+      ],
+      "title": "TTSConfig",
+      "type": "object"
+    },
+    "VideoInsertAction": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/VideoInsertData"
+        },
+        "end": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "End",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(start|end|[A-Za-z][A-Za-z0-9_-]*\\.(start|end))$",
+          "title": "Start",
+          "type": "string"
+        },
+        "type": {
+          "const": "video_insert",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "type",
+        "data"
+      ],
+      "title": "VideoInsertAction",
+      "type": "object"
+    },
+    "VideoInsertData": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Asset",
+          "type": "string"
+        },
+        "fit": {
+          "default": "cover",
+          "enum": [
+            "cover",
+            "contain"
+          ],
+          "title": "Fit",
+          "type": "string"
+        },
+        "loop": {
+          "default": false,
+          "title": "Loop",
+          "type": "boolean"
+        },
+        "volume": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Volume",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset"
+      ],
+      "title": "VideoInsertData",
+      "type": "object"
+    },
+    "VoiceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "alignment": {
+          "$ref": "#/$defs/AlignmentConfig"
+        },
+        "applio": {
+          "$ref": "#/$defs/ApplioConfig"
+        },
+        "tts": {
+          "$ref": "#/$defs/TTSConfig"
+        }
+      },
+      "required": [
+        "tts"
+      ],
+      "title": "VoiceConfig",
+      "type": "object"
+    }
+  },
+  "$id": "https://ai-video-studio.local/schema/blueprint-1.0.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Event-driven production Blueprint. Generated from blueprint/models.py; do not edit by hand.",
+  "properties": {
+    "assets": {
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_-]*$": {
+          "$ref": "#/$defs/Asset"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 64,
+        "minLength": 1
+      },
+      "title": "Assets",
+      "type": "object"
+    },
+    "entities": {
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_-]*$": {
+          "discriminator": {
+            "mapping": {
+              "audio": "#/$defs/AudioEntity",
+              "camera": "#/$defs/CameraEntity",
+              "character": "#/$defs/CharacterEntity",
+              "environment": "#/$defs/EnvironmentEntity",
+              "overlay": "#/$defs/OverlayEntity"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/CharacterEntity"
+            },
+            {
+              "$ref": "#/$defs/CameraEntity"
+            },
+            {
+              "$ref": "#/$defs/EnvironmentEntity"
+            },
+            {
+              "$ref": "#/$defs/AudioEntity"
+            },
+            {
+              "$ref": "#/$defs/OverlayEntity"
+            }
+          ]
+        }
+      },
+      "propertyNames": {
+        "maxLength": 64,
+        "minLength": 1
+      },
+      "title": "Entities",
+      "type": "object"
+    },
+    "project": {
+      "$ref": "#/$defs/Project"
+    },
+    "scenes": {
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_-]*$": {
+          "$ref": "#/$defs/Scene"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 64,
+        "minLength": 1
+      },
+      "title": "Scenes",
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project"
+  ],
+  "title": "AI Video Studio Blueprint",
+  "type": "object"
+}

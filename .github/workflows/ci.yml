@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --all-extras
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run blueprint schema --check
+      - run: uv run pytest -m "not integration and not remotion and not blender and not e2e" --cov=blueprint --cov=studio --cov=cli --cov-fail-under=75
+      - run: uv run pytest tests/unit/test_models.py tests/unit/test_validation.py tests/unit/test_graph.py tests/unit/test_timeline.py --cov=blueprint.models --cov=blueprint.graph --cov=blueprint.validation --cov=blueprint.timeline --cov-fail-under=85
+
+  remotion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+        working-directory: remotion
+      - run: npx tsc --noEmit
+        working-directory: remotion

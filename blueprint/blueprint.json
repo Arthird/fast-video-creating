@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "example",
+    "title": "Example Blueprint",
+    "language": {
+      "narration": "en-US"
+    },
+    "voice": {
+      "tts": {
+        "provider": "edge-tts",
+        "voice": "en-US-AriaNeural"
+      }
+    }
+  },
+  "assets": {},
+  "entities": {},
+  "scenes": {}
+}
